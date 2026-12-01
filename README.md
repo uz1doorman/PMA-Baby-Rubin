@@ -7,3 +7,4 @@ This is my repo with notes of Principles of Mathematics Analysis, third edition.
 - Chapter 3 : finished!
 - Chapter 4 : finished!
 - Chapter 5 : finished!  
+- Chapter 6 : finished!  
