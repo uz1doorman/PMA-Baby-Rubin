@@ -1,0 +1,376 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[
+    a4paper,
+    left=25mm,
+    right=25mm,
+    top=25mm,
+    bottom=25mm
+]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype}
+\usepackage{setspace}
+\usepackage{mathrsfs}
+\theoremstyle{definition}
+\newtheorem{definition}{Def}
+\newtheorem{theorem}[definition]{Thm}
+\newtheorem{corollary}[definition]{Cor}
+\newtheorem{proposition}[definition]{Prop}
+\newtheorem{remarks}[definition]{Rmk}
+\newtheorem{notation}[definition]{Notation}
+\onehalfspacing
+
+\title{
+    {\large\scshape Principles of Mathematical Analysis}\\[0.8em]
+    {\Huge\bfseries Chapter 6}\\[0.5em]
+    {\LARGE The Riemann--Stieltjes Integral}\\[0.8em]
+    \rule{0.8\textwidth}{0.4pt}
+}
+
+\author{Ricky Dai}
+\date{September 2026}
+
+\begin{document}
+
+\maketitle
+\section{Definition and Existence of the Integral}
+\begin{definition}
+    Let $[a, b]$ be a given interval. By a \textit{partition} $P$ of $[a, b]$, we mean a finite set of points $x_0, x_1,..., x_n$, where
+    \[
+    a=x_0\leq x_1 \leq\cdot\cdot\cdot\leq x_n=b.
+    \]
+    We write
+    \[
+    \Delta x_i = x_i-x_{i-1}\qquad(i=1,...,n).
+    \]
+    Now suppose $f$ is a bounded real function defined on $[a,b]$. Corresponding to each partition $P$ of $[a, b]$ we put
+    \[
+    \begin{aligned}
+        M_i &= \sup f(x) \qquad (x_{i-1}\leq x \leq x_i)\\
+        m_i &= \inf f(x) \qquad (x_{i-1}\leq x \leq x_i)\\
+        U(P, f) &= \sum_{i=1}^n M_i\Delta x_i,\\
+        L(P, f) &= \sum_{i=1}^n m_i\Delta x_i,
+    \end{aligned}
+    \]
+    and finally
+    \[
+    \begin{aligned}
+        \overline{\int}_a^b fdx &= \inf U(P,f)\\
+        \underline{\int}_a^b fdx &= \sup L(P, f).
+    \end{aligned}
+    \]
+    where the inf and sup are taken over all partitions $P$ of $[a, b]$. The left members of the formula above are called the \textit{upper} and \textit{lower Riemann integrals} of $f$ over $[a, b]$, respectively.\par
+    If the upper and lower integrals are equal, we say that $f$ is \textit{Riemann integrable} on $[a, b]$, we write $f\in \mathscr{R}$\;(that is, $\mathscr{R}$ denotes the set of Riemann-integrable functions), and we denote the common value by
+    \[
+    \int_a^b fdx,
+    \]
+    or by
+    \[
+    \int_a^b f(x)dx.
+    \]
+    This is the \textit{Riemann integral} of $f$ over $[a, b]$.
+\end{definition}
+\begin{definition}
+    Let $\alpha$ be a monotonically increasing function on $[a,b]$ (since $\alpha(a)$ and $\alpha(b)$ are finite, it follows that $\alpha$ is bounded on $[a, b]$). Corresponding to each partition $P$ of $[a, b]$, we write
+    \[
+    \Delta\alpha_i = \alpha(x_i) - \alpha(x_{i-1}).
+    \]
+    It is clear that $\Delta\alpha_i\geq 0$. For any real function $f$ which is bounded on $[a, b]$ we put
+    \[
+    \begin{aligned}
+        U(P,f,\alpha) &= \sum_{i=1}^n M_i\Delta\alpha_i,\\
+        L(P,f,\alpha) &= \sum_{i=1}^n m_i\Delta\alpha_i
+    \end{aligned}
+    \]
+    where $M_i$, $m_i$ have the same meaning as in the definition above, and we define
+    \[
+    \begin{aligned}
+        \overline{\int}^b_afd\alpha &= \inf U(P,f,\alpha)\\
+        \underline{\int}^b_afd\alpha &= \sup L(P,f,\alpha),
+    \end{aligned}
+    \]
+    the inf and sup again being taken over all partitions.\par
+    If the left members of the formula above are equal, we denote their common value by
+    \[
+    \int_a^bfd\alpha
+    \]
+    or sometimes by
+    \[
+    \int_a^b f(x)d\alpha(x).
+    \]
+    This is the \textit{Riemann-Stieltjes integral} (or simply the \textit{Stieltjes integral}) of $f$ with respect to $\alpha$, over $[a,b]$. If such expression exists, we say that $f$ is integrable with respect to $\alpha$, in the Riemann sense, and write $f\in \mathscr{R}(\alpha)$.
+\end{definition}
+\begin{definition}
+    We say that the partition $P^*$ is a \textit{refinement} of $P$ is $P^*\supset P$ (that is, if every point of $P$ is a point of $P*$). Given two partitions, $P_1$ and $P_2$, we say that $P^*$ is their \textit{common refinement} if $P^*=P_1\bigcup P_2$.
+\end{definition}
+\begin{theorem}
+    If $P^*$ is a refinement of $P$, then
+    \[
+    L(P,f,\alpha)\leq L(P^*,f,\alpha)
+    \]
+    and
+    \[
+    U(P^*,f,\alpha)\leq U(P,f,\alpha).
+    \]
+\end{theorem}
+\begin{theorem}
+    \[
+    \underline{\int}^b_afd\alpha\leq \overline{\int}^b_a fd\alpha.
+    \]
+\end{theorem}
+\begin{theorem}
+    $f\in\mathscr{R}(\alpha)$ on $[a, b]$ if and only if for every $\epsilon>0$, there exists a partition $P$ such that
+    \[
+    U(P,f,\alpha)-L(P,f,\alpha)<\epsilon.
+    \]
+\end{theorem}
+\begin{theorem}
+    \leavevmode\par
+    (a) If the formula holds for some $P$ and some $\epsilon$, then the formula holds (with the same $\epsilon$) for every refinement of $P$.\par
+    (b) If the formula holds for $P= \{x_0,...,x_n\}$ and if $s_i$, $t_i$ are arbitrary points in $[x_{i-1}, x_i]$, then
+    \[
+    \sum_{i=1}^n |f(s_i)-f(t_i)| \Delta\alpha_i<\epsilon.
+    \]\par
+    (c) If $f\in \mathscr{R}(\alpha)$ and the hypotheses of (b) hold, then
+    \[
+    |\sum_{i=1}^nf(t_i)\Delta\alpha_i-\int_a^bfd\alpha|<\epsilon
+    \]
+\end{theorem}
+\begin{theorem}
+    If $f$ is continuous on $[a, b]$, then $f\in\mathscr{R}(\alpha)$ on $[a,b]$.
+\end{theorem}
+\begin{theorem}
+    If $f$ is monotonic on $[a,b]$, and if $\alpha$ is continuous on $[a,b]$, then $f\in\mathscr{R}(\alpha)$. (We still assume, of course, that $\alpha$ is monotonic.)
+\end{theorem}
+\begin{theorem}
+    Suppose $f$ is bounded on $[a,b]$, $f$ has only finitely many points of discontinuity on $[a, b]$, and $\alpha$ is continuous at every point at which $f$ is discontinuous. Then $f\in\mathscr{R}(\alpha)$.
+\end{theorem}
+\begin{theorem}
+    Suppose $f\in\mathscr{R}(\alpha)$ on $[a,b]$, $m\leq f\leq M$, $\Phi$ is continuous on $[m, M]$, and $h(x)=\Phi(f(x))$ on $[a,b]$. Then $h\in\mathscr{R}(\alpha)$ on $[a, b]$.
+\end{theorem}
+\section{Properties of the Integral}
+\begin{theorem}
+    \leavevmode\par
+    (a) If $f_1\in\mathscr{R}(\alpha)$ and $f_2\in\mathscr{R}(\alpha)$ on $[a, b]$, then
+    \[
+    f_1 + f_2\in\mathscr{R}(\alpha),
+    \]\par
+    \qquad$cf\in\mathscr{R}(\alpha)$ for every constant $c$, and
+    \[
+    \begin{aligned}
+        \int_a^b (f_1+f_2)d\alpha &= \int_a^bf_1d\alpha+\int_a^bf_2d\alpha.\\
+        \int_a^bcfd\alpha &=c\int_a^bfd\alpha.
+    \end{aligned}
+    \]\par
+    (b) If $f_1(x)\leq f_2(x)$ on $[a,b]$, then
+    \[
+    \int_a^bf_1d\alpha \leq \int_a^b f_2d\alpha.
+    \]\par
+    (c) If $f\in\mathscr{R}(\alpha)$ on $[a,b]$ and if $a<c<b$, then $f\in\mathscr{R}(\alpha)$ on $[a,c]$ and on $[c,b]$ and
+    \[
+    \int_a^cfd\alpha+\int_c^bfd\alpha = \int_a^bfd\alpha
+    \]\par
+    (d) If $f\in\mathscr{R}(\alpha)$ on $[a,b]$ and if $|f(x)|\leq M$ on $[a,b]$, then
+    \[
+    \left|\int_a^bfd\alpha\right|\leq M[\alpha(b)-\alpha(a)].
+    \]\par
+    (e) If $f\in\mathscr{R}(\alpha_1)$ and $f\in\mathscr{R}(\alpha_2)$, then $f\in\mathscr{R}(\alpha_1+\alpha_2)$ and
+    \[
+    \int_a^bfd(\alpha_1+\alpha_2) = \int_a^bfd\alpha_1+\int_a^bfd\alpha_2;
+    \]\par
+    \qquad If $f\in\mathscr{R}(\alpha)$ and $c$ is a positive constant, then $f\in\mathscr{R}(c\alpha)$ and
+    \[
+    \int_a^bfd(c\alpha)=c\int_a^bfd\alpha.
+    \]
+\end{theorem}
+\begin{theorem}
+    If $f\in\mathscr{R}(\alpha)$ and $g\in\mathscr{R}(\alpha)$ on $[a, b]$, then\par
+    (a) $fg\in\mathscr{R}(\alpha)$;
+    (b) $|f|\in\mathscr{R}(\alpha)$ and $|\int_a^bfd\alpha|\leq\int_a^b|f|d\alpha.$
+\end{theorem}
+\begin{definition}
+    The unit step function $I$ is defined by
+    \[
+    I(x)=
+    \begin{cases}
+        0 & (x\leq0),\\
+        1 & (x>0).
+    \end{cases}
+    \]
+\end{definition}
+\begin{theorem}
+    If $a<s<b$, $f$ is bounded on $[a,b]$, $f$ is continuous at $s$, and $\alpha(x) = I(x-s)$, then
+    \[
+    \int_a^bfd\alpha= f(s).
+    \]
+\end{theorem}
+\begin{theorem}
+    Suppose $c_n\geq0$ for $1,2,3,...$, $\sum c_n$ converges, $(s_n)$ is a sequence of distinct points in $(a, b)$, and
+    \[
+    \alpha(x)=\sum_{n=1}^\infty c_nI(x-s_n).
+    \]
+    Let $f$ be continuous on $[a,b]$. Then
+    \[
+    \int_a^bfd\alpha=\sum_{n=1}^\infty c_nf(s_n).
+    \]
+\end{theorem}
+\begin{theorem}
+    Assume $\alpha$ increases monotonically and $\alpha'\in\mathscr{R}$ on $[a,b]$. Let $f$ be a bounded real function on $[a,b]$. Then $f\in\mathscr{R}(\alpha)$ if and only if $f\alpha'\in\mathscr{R}$. In that case
+    \[
+    \int_a^bfd\alpha=\int_a^bf(x)\alpha'(x)dx.
+    \]
+\end{theorem}
+\begin{theorem}
+    \;(Change of Variable). Suppose $\Phi$ is a strictly increasing continuous function that maps an interval $[A, B]$ onto $[a, b]$. Suppose $\alpha$ is monotonically increasing on $[a,b]$ and $f\in\mathscr{R}(\alpha)$ on $[a, b]$. Define $\beta$ and $g$ on $[A, B]$ by
+    \[
+    \beta(y)=\alpha(\Phi(y)),\qquad g(y) = f(\Phi(y)).
+    \]
+    Then $g\in\mathscr{R}(\beta)$ and 
+    \[
+    \int_A^Bgd\beta=\int_a^bfd\alpha.
+    \]
+\end{theorem}
+\begin{corollary}
+    \[
+    \int_a^b f(x)dx=\int_A^Bf(\Phi(y))\Phi'(y)dy.
+    \]
+\end{corollary}
+\section{Integration and Differentiation}
+\begin{theorem}
+    Let $f\in\mathscr{R}$ on $[a,b]$. For $a\leq x\leq b$, put
+    \[
+    F(x)=\int_a^xf(t)dt.
+    \]
+    Then $F$ is continuous on $[a,b]$; furthermore, if $f$ is continuous at a point $x_0$ of $[a, b]$, then $F$ is differentiable at $x_0$, and
+    \[
+    F'(x_0)=f(x_0).
+    \]
+\end{theorem}
+\begin{theorem}
+    \;(The Fundamental Theorem of Calculus). If $f\in\mathscr{R}$ on $[a,b]$ and if there is a differentiable function $F$ on $[a,b]$ such that $F'=f$, then
+    \[
+    \int_a^bf(x)dx=F(b)-F(a).
+    \]
+\end{theorem}
+\begin{theorem}
+    \;(Integration by Parts). Suppose $F$ and $G$ are differentiable functions on $[a, b]$, $F'=f\in\mathscr{R}$, and $G'=g\in\mathscr{R}$. Then
+    \[
+    \int_a^bF(x)g(x)dx=F(b)G(b)-F(a)G(a)-\int_a^bf(x)G(x)dx.
+    \]
+\end{theorem}
+\begin{definition}
+    Let $f_1,...,f_k$ be real functions on $[a,b]$, and let $\mathbf{f}=(f_1,...,f_k)$ be the corresponding mapping of $[a,b]$ into $\mathbb{R}^k$. If $\alpha$ increases monotonically on $[a,b]$, to say that $\mathbf{f}\in\mathscr{R}(\alpha)$ means that $f_j\in\mathscr{R}(\alpha)$ for $j=1,...,k$. If this is the case, we define
+    \[
+    \int_a^b\mathbf{f}d\alpha=(\int_a^bf_1d\alpha,...,\int_a^bf_kd\alpha).
+    \]
+    In other words, $\int \mathbf{f}d\alpha$ is the point in $\mathbb{R}^k$ whose jth coordinate is $\int f_jd\alpha$.
+\end{definition}
+\begin{theorem}
+    If $\mathbf{f}$ and $\mathbf{F}$ map $[a,b]$ into $\mathbb{R}^k$, if $\mathbf{f}\in\mathscr{R}$ on $[a,b]$, and if $\mathbf{F'} =  \mathbf{f}$, then
+    \[
+    \int_a^b\mathbf{f}(t)dt=\mathbf{F}(b)-\mathbf{F}(a).
+    \]
+\end{theorem}
+\begin{theorem}
+    If $\mathbf{f}$ maps $[a, b]$ into $\mathbb{R}^k$ and if $\mathbf{f}\in\mathscr{R}(\alpha)$ for some monotonically increasing function $\alpha$ on $[a, b]$, then $|\mathbf{f}|\in\mathscr{R}(\alpha)$, and
+    \[
+    \left|\int_a^b\mathbf{f}d\alpha\right|\leq\int_a^b|\mathbf{f|d\alpha}
+    \]
+\end{theorem}
+\section{Rectifiable Curves}
+\begin{definition}
+    A continuous mapping $\gamma$ of an interval $[a,b]$ into $\mathbb{R}^k$ is called a \textit{curve} in $\mathbb{R}^k$. To emphasize the parameter interval $[a, b]$, we may also say that $\gamma$ is a curve on $[a,b]$.\par
+    If $\gamma$ is one-to-one, $\gamma$ is called an \textit{arc}.\par
+    If $\gamma(a)=\gamma(b)$, $\gamma$ is said to be a \textit{closed curve}.
+\end{definition}
+\begin{definition}
+    We associate to each partition $P=\{x_0,...,x_n\}$ of $[a,b]$ and to each curve $\gamma$ on $[a,b]$ the number
+    \[
+    \Lambda(P,\gamma)=\sum_{i=1}^n|\gamma(x_i)-\gamma(x_{i-1})|.
+    \]
+    The ith term in this sum is the distance (in $\mathbb{R}^k$) between the points $\gamma(x_{i-1})$ and $\gamma(x_i)$. Hence $\Lambda(P, \gamma)$ is the length of the polygonal path with vertices at $\gamma(x_0), \gamma(x_1),...,\gamma(x_n)$, in this order. Define the \textit{length} of $\gamma$ as
+    \[
+    \Lambda(\gamma)=\sup\Lambda(P,\gamma),
+    \]
+    where the supremum is taken over all partitions of $[a,b]$.
+\end{definition}
+\begin{definition}
+    If $\Lambda(\gamma)<\infty$, we say that $\gamma$ is \textit{rectifiable}.
+\end{definition}
+\begin{theorem}
+    If $\gamma'$ is continuous on $[a, b]$, then $\gamma$ is rectifiable, and
+    \[
+    \Lambda(\gamma)=\int_a^b|\gamma'(t)|dt.
+    \]
+\end{theorem}
+\section{Exercise Notes}
+\begin{definition}
+    Suppose $f$ is a real function on $(0, 1]$ and $f\in\mathscr{R}$ for every $c>0$. Define
+    \[
+    \int_0^1f(x)dx=\lim_{c\to0}\int_c^1f(x)dx
+    \]
+    if this limit exists (and is finite).
+\end{definition}
+\begin{definition}
+    Suppose $f\in\mathscr{R}$ on $[a, b]$ for every $b>a$ where $a$ is fixed. Define
+    \[
+    \int_a^\infty f(x)dx = \lim_{b\to\infty}\int^b_af(x)dx
+    \]
+    if this limit exists (and is finite). In that case, we say that the integral on the left \textit{converges}. If it also converges after $f$ has been replaced by $|f|$, it is said to converge \textit{absolutely}.
+\end{definition}
+\begin{theorem}
+    Assume that $f(x)\ge0$ and that $f$ decreases monotonically on $[1, \infty)$. Then
+    \[
+    \int_1^\infty f(x)dx
+    \]
+    converges if and only if
+    \[
+    \sum_{n=1}^\infty f(n)
+    \]
+    converges. (This is the so-called "integral test" for convergence of series.)
+\end{theorem}
+\begin{theorem}
+    Let $p$ and $q$ be positive real numbers such that
+    \[
+    \frac{1}{p} + \frac{1}{q} = 1.
+    \]
+    Then we have following three statements.\par
+    (a) If $u\ge0$ and $v\ge0$, then
+    \[
+    uv\leq\frac{u^p}{p}+\frac{v^q}{q}.
+    \]\par
+    \quad\;\;Equality holds if and only if $u^p = v^q$.\par
+    (b) If $f\in\mathscr{R}(\alpha)$, $g\in\mathscr{R}(\alpha)$, $f\ge0$, $g\ge0$, and
+    \[
+    \int_a^bf^pd\alpha = 1 = \int_a^bg^qd\alpha,
+    \]\par
+    \quad\;\;then
+    \[
+    \int_a^bfgd\alpha\leq1.
+    \]\par
+    (c) (H\"older's Inequality) If $f$ and $g$ are complex functions in $\mathscr{R}(\alpha)$, then
+    \[
+    \left|\int fgd\alpha\right|\leq\{\int_a^b|f|^pd\alpha\}^{\frac{1}{p}}\{\int_a^b|g|^qd\alpha\}^{\frac{1}{q}}.
+    \]
+    \quad\;\;Note that when $p=q=2$, it is usually called the Schwarz inequality.
+\end{theorem}
+\begin{theorem}
+    Let $\alpha$ be a fixed increasing function on $[a, b]$. For $u\in\mathscr{R}(\alpha)$, define
+    \[
+    \lVert u\rVert_2 = \{\int_a^b|u|^2\}^{\frac{1}{2}}.
+    \]
+    Suppose $f, g, h\in\mathscr{R}(\alpha)$, then we have the triangle inequality
+    \[
+    ||f-h||_2\leq||f-g||_2+||g-h||_2
+    \]
+    as a consequence of the Schwarz inequality.
+\end{theorem}
+\begin{theorem}
+    Suppose $\alpha$ increases monotonically on $[a, b]$, $g$ is continuous, and $g(x) = G'(x)$ for $a\le x\le b$. Then
+    \[
+    \int_a^b\alpha(x)g(x)dx=G(b)\alpha(b)-G(a)\alpha(a)-\int_a^bGd\alpha.
+    \]
+\end{theorem}
+\begin{theorem}
+    Let $\gamma_1$ be a curve in $\mathbb{R}^k$ defined on $[a, b]$; let $\Phi$ be a continuous 1-1 mapping of $[c, d]$ onto $[a, b]$ such that $\Phi(c) = a$; and define $\gamma_2(s)=\gamma_1(\Phi(s))$. Then $\gamma_2$ is an arc, a closed curve, or a rectifiable curve if and only if the same is true of $\gamma_1$, and that $\gamma_2$ and $\gamma_1$ have the same length.
+\end{theorem}
+\end{document}
